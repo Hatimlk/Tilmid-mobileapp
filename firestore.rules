@@ -1,0 +1,332 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Global Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedEmail() && (
+        request.auth.token.email == 'hatimlakrouni@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isLinkedParent(studentUid) {
+      return isVerifiedEmail() &&
+        exists(/databases/$(database)/documents/parentLinks/$(studentUid)) &&
+        get(/databases/$(database)/documents/parentLinks/$(studentUid)).data.active == true &&
+        get(/databases/$(database)/documents/parentLinks/$(studentUid)).data.parentEmail == request.auth.token.email;
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'role', 'firstName', 'lastName', 'city', 'whatsapp',
+          'bacStream', 'privacyAccepted', 'onboardingCompleted', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'role', 'firstName', 'lastName', 'email', 'city', 'whatsapp',
+          'bacYear', 'bacStream', 'regionalGrade', 'nationalGradeEstimate', 'generalGradeEstimate',
+          'interests', 'preferredCities', 'budgetType', 'partnerCode',
+          'tilmidPlan', 'isTilmidAccompanied', 'followedSchoolIds',
+          'language', 'privacyAccepted', 'onboardingCompleted', 'linkedStudentUid',
+          'notificationPrefs', 'createdAt', 'updatedAt'
+        ]) &&
+        data.uid is string && data.uid == userId && data.uid.size() <= 128 &&
+        data.role in ['student', 'parent'] &&
+        data.firstName is string && data.firstName.size() >= 1 && data.firstName.size() <= 60 &&
+        data.lastName is string && data.lastName.size() >= 1 && data.lastName.size() <= 60 &&
+        (!('email' in data) || (data.email is string && data.email.size() <= 160)) &&
+        data.city is string && data.city.size() >= 1 && data.city.size() <= 80 &&
+        data.whatsapp is string && data.whatsapp.size() >= 6 && data.whatsapp.size() <= 24 &&
+        (!('bacYear' in data) || data.bacYear in ['1ere_bac', '2eme_bac', 'bachelier']) &&
+        data.bacStream is string && data.bacStream.size() >= 1 && data.bacStream.size() <= 60 &&
+        (!('regionalGrade' in data) || (data.regionalGrade is number && data.regionalGrade >= 0 && data.regionalGrade <= 20)) &&
+        (!('nationalGradeEstimate' in data) || (data.nationalGradeEstimate is number && data.nationalGradeEstimate >= 0 && data.nationalGradeEstimate <= 20)) &&
+        (!('generalGradeEstimate' in data) || (data.generalGradeEstimate is number && data.generalGradeEstimate >= 0 && data.generalGradeEstimate <= 20)) &&
+        (!('interests' in data) || (data.interests is list && data.interests.size() <= 12 && (data.interests.size() == 0 || data.interests[0] is string))) &&
+        (!('preferredCities' in data) || (data.preferredCities is list && data.preferredCities.size() <= 10 && (data.preferredCities.size() == 0 || data.preferredCities[0] is string))) &&
+        (!('budgetType' in data) || data.budgetType in ['public_only', 'public_and_semi', 'private_possible']) &&
+        (!('partnerCode' in data) || (data.partnerCode is string && data.partnerCode.size() <= 40)) &&
+        (!('tilmidPlan' in data) || data.tilmidPlan in ['free', 'informations', 'economie', 'sciences', 'excellence']) &&
+        (!('isTilmidAccompanied' in data) || data.isTilmidAccompanied is bool) &&
+        (!('followedSchoolIds' in data) || (data.followedSchoolIds is list && data.followedSchoolIds.size() <= 40 && (data.followedSchoolIds.size() == 0 || data.followedSchoolIds[0] is string))) &&
+        (!('language' in data) || data.language in ['fr', 'ar']) &&
+        data.privacyAccepted is bool && data.privacyAccepted == true &&
+        data.onboardingCompleted is bool &&
+        (!('linkedStudentUid' in data) || (data.linkedStudentUid is string && data.linkedStudentUid.size() <= 128)) &&
+        (!('notificationPrefs' in data) || (
+          data.notificationPrefs is map &&
+          data.notificationPrefs.keys().hasOnly(['push', 'whatsapp', 'email', 'j7', 'j3', 'j1', 'results'])
+        )) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidParentLink(data, studentUid) {
+      return data.keys().hasAll(['studentUid', 'studentName', 'parentEmail', 'inviteCode', 'active', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['studentUid', 'studentName', 'parentEmail', 'inviteCode', 'active', 'createdAt', 'updatedAt']) &&
+        data.studentUid is string && data.studentUid == studentUid && data.studentUid.size() <= 128 &&
+        data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 120 &&
+        data.parentEmail is string && data.parentEmail.size() >= 3 && data.parentEmail.size() <= 160 &&
+        data.inviteCode is string && data.inviteCode.size() >= 4 && data.inviteCode.size() <= 24 &&
+        data.active is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidApplication(data, userId, appId) {
+      return data.keys().hasAll(['id', 'userId', 'schoolId', 'schoolName', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'userId', 'schoolId', 'schoolName', 'status', 'dossierNumber', 'notes', 'advisorNote', 'checkedDocs', 'createdAt', 'updatedAt']) &&
+        data.id is string && data.id == appId && data.id.size() <= 128 &&
+        data.userId is string && data.userId == userId && data.userId.size() <= 128 &&
+        data.schoolId is string && data.schoolId.size() >= 1 && data.schoolId.size() <= 80 &&
+        data.schoolName is string && data.schoolName.size() >= 1 && data.schoolName.size() <= 160 &&
+        data.status in ['to_prepare', 'submitted', 'preselected', 'written_done', 'oral', 'admitted', 'waitlist', 'rejected'] &&
+        (!('dossierNumber' in data) || (data.dossierNumber is string && data.dossierNumber.size() <= 80)) &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000)) &&
+        (!('advisorNote' in data) || (data.advisorNote is string && data.advisorNote.size() <= 600)) &&
+        (!('checkedDocs' in data) || (data.checkedDocs is list && data.checkedDocs.size() <= 20 && (data.checkedDocs.size() == 0 || data.checkedDocs[0] is string))) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidVaultDocument(data, userId, docId) {
+      return data.keys().hasAll(['id', 'userId', 'docType', 'fileName', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'userId', 'docType', 'fileName', 'storageUrl', 'fileSize', 'createdAt']) &&
+        data.id is string && data.id == docId && data.id.size() <= 128 &&
+        data.userId is string && data.userId == userId && data.userId.size() <= 128 &&
+        data.docType in ['cin', 'releve_notes', 'attestation_bac', 'photo', 'acte_naissance', 'autre'] &&
+        data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 180 &&
+        (!('storageUrl' in data) || (data.storageUrl is string && data.storageUrl.size() <= 1024)) &&
+        (!('fileSize' in data) || (data.fileSize is number && data.fileSize >= 0 && data.fileSize <= 20000000)) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidCoachingRequest(data, reqId) {
+      return data.keys().hasAll(['id', 'userId', 'studentName', 'whatsapp', 'planId', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'userId', 'studentName', 'whatsapp', 'bacStream', 'planId', 'partnerCode', 'message', 'status', 'createdAt', 'updatedAt']) &&
+        data.id is string && data.id == reqId && data.id.size() <= 128 &&
+        data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 120 &&
+        data.whatsapp is string && data.whatsapp.size() >= 6 && data.whatsapp.size() <= 24 &&
+        (!('bacStream' in data) || (data.bacStream is string && data.bacStream.size() <= 60)) &&
+        data.planId in ['informations', 'economie', 'sciences', 'excellence'] &&
+        (!('partnerCode' in data) || (data.partnerCode is string && data.partnerCode.size() <= 40)) &&
+        (!('message' in data) || (data.message is string && data.message.size() <= 600)) &&
+        data.status in ['pending', 'contacted', 'active', 'cancelled'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSchool(data, schoolId) {
+      return data.keys().hasAll(['id', 'shortName', 'nameFr', 'nameAr', 'type', 'domain', 'officialSource', 'lastUpdated', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'shortName', 'nameFr', 'nameAr', 'type', 'domain', 'cities', 'officialSource', 'lastUpdated', 'payloadJson', 'updatedAt']) &&
+        data.id is string && data.id == schoolId && data.id.size() <= 80 &&
+        data.shortName is string && data.shortName.size() >= 1 && data.shortName.size() <= 40 &&
+        data.nameFr is string && data.nameFr.size() >= 1 && data.nameFr.size() <= 180 &&
+        data.nameAr is string && data.nameAr.size() >= 1 && data.nameAr.size() <= 180 &&
+        data.type in ['public', 'semi_public', 'private', 'military'] &&
+        data.domain is string && data.domain.size() >= 1 && data.domain.size() <= 60 &&
+        (!('cities' in data) || (data.cities is list && data.cities.size() <= 20 && (data.cities.size() == 0 || data.cities[0] is string))) &&
+        data.officialSource is string && data.officialSource.size() <= 300 &&
+        data.lastUpdated is string && data.lastUpdated.size() <= 40 &&
+        (!('payloadJson' in data) || (data.payloadJson is map)) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAnnouncement(data, annId) {
+      return data.keys().hasAll(['id', 'titleFr', 'titleAr', 'bodyFr', 'bodyAr', 'category', 'publishedAt', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'titleFr', 'titleAr', 'bodyFr', 'bodyAr', 'category', 'schoolId', 'officialSource', 'publishedAt', 'createdAt']) &&
+        data.id is string && data.id == annId && data.id.size() <= 80 &&
+        data.titleFr is string && data.titleFr.size() >= 1 && data.titleFr.size() <= 180 &&
+        data.titleAr is string && data.titleAr.size() >= 1 && data.titleAr.size() <= 180 &&
+        data.bodyFr is string && data.bodyFr.size() >= 1 && data.bodyFr.size() <= 1000 &&
+        data.bodyAr is string && data.bodyAr.size() >= 1 && data.bodyAr.size() <= 1000 &&
+        data.category in ['ouverture', 'resultats', 'seuil', 'info'] &&
+        (!('schoolId' in data) || (data.schoolId is string && data.schoolId.size() <= 80)) &&
+        (!('officialSource' in data) || (data.officialSource is string && data.officialSource.size() <= 300)) &&
+        data.publishedAt is string && data.publishedAt.size() <= 40 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidTargetedNotification(data, notifId) {
+      return data.keys().hasAll(['id', 'titleFr', 'titleAr', 'messageFr', 'messageAr', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'titleFr', 'titleAr', 'messageFr', 'messageAr', 'targetStream', 'targetCity', 'targetSchoolId', 'createdAt']) &&
+        data.id is string && data.id == notifId && data.id.size() <= 80 &&
+        data.titleFr is string && data.titleFr.size() >= 1 && data.titleFr.size() <= 140 &&
+        data.titleAr is string && data.titleAr.size() >= 1 && data.titleAr.size() <= 140 &&
+        data.messageFr is string && data.messageFr.size() >= 1 && data.messageFr.size() <= 500 &&
+        data.messageAr is string && data.messageAr.size() >= 1 && data.messageAr.size() <= 500 &&
+        (!('targetStream' in data) || (data.targetStream is string && data.targetStream.size() <= 60)) &&
+        (!('targetCity' in data) || (data.targetCity is string && data.targetCity.size() <= 80)) &&
+        (!('targetSchoolId' in data) || (data.targetSchoolId is string && data.targetSchoolId.size() <= 80)) &&
+        data.createdAt is timestamp;
+    }
+
+    // 4. Collection Rules
+    match /test/connection {
+      allow get: if true;
+    }
+
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isOwner(adminId) || isAdmin());
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isLinkedParent(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) && isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        (!('isTilmidAccompanied' in incoming()) || incoming().isTilmidAccompanied == false) &&
+        (!('tilmidPlan' in incoming()) || incoming().tilmidPlan == 'free') &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().role == existing().role &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly([
+            'firstName', 'lastName', 'email', 'city', 'whatsapp',
+            'bacYear', 'bacStream', 'regionalGrade', 'nationalGradeEstimate', 'generalGradeEstimate',
+            'interests', 'preferredCities', 'budgetType', 'partnerCode',
+            'followedSchoolIds', 'language', 'onboardingCompleted', 'linkedStudentUid',
+            'notificationPrefs', 'updatedAt'
+          ]))
+        );
+      allow delete: if isValidId(userId) && (isOwner(userId) || isAdmin());
+
+      match /applications/{appId} {
+        allow get: if isValidId(userId) && isValidId(appId) && (isOwner(userId) || isLinkedParent(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isLinkedParent(userId) || isAdmin());
+        allow create: if isValidId(userId) && isValidId(appId) && isOwner(userId) &&
+          isValidApplication(incoming(), userId, appId) &&
+          !('advisorNote' in incoming()) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(appId) &&
+          isValidApplication(incoming(), userId, appId) &&
+          incoming().id == existing().id &&
+          incoming().userId == existing().userId &&
+          incoming().schoolId == existing().schoolId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time && (
+            isAdmin() ||
+            (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'dossierNumber', 'notes', 'checkedDocs', 'updatedAt'
+            ]))
+          );
+        allow delete: if isValidId(userId) && isValidId(appId) && (isOwner(userId) || isAdmin());
+      }
+
+      match /documents/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow create: if isValidId(userId) && isValidId(docId) && isOwner(userId) &&
+          isValidVaultDocument(incoming(), userId, docId) &&
+          incoming().createdAt == request.time;
+        allow delete: if isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());
+      }
+    }
+
+    match /parentLinks/{studentUid} {
+      allow get: if isValidId(studentUid) && (
+        isOwner(studentUid) ||
+        isAdmin() ||
+        (isVerifiedEmail() && existing().parentEmail == request.auth.token.email)
+      );
+      allow list: if isVerifiedEmail() && (
+        resource.data.parentEmail == request.auth.token.email || isAdmin()
+      );
+      allow create: if isValidId(studentUid) && isOwner(studentUid) &&
+        isValidParentLink(incoming(), studentUid) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(studentUid) && (isOwner(studentUid) || isAdmin()) &&
+        isValidParentLink(incoming(), studentUid) &&
+        incoming().studentUid == existing().studentUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['studentName', 'parentEmail', 'inviteCode', 'active', 'updatedAt']);
+      allow delete: if isValidId(studentUid) && (isOwner(studentUid) || isAdmin());
+    }
+
+    match /coachingRequests/{reqId} {
+      allow get: if isValidId(reqId) && (isAdmin() || (isSignedIn() && existing().userId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isValidId(reqId) && isSignedIn() &&
+        isValidCoachingRequest(incoming(), reqId) &&
+        incoming().userId == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(reqId) &&
+        isValidCoachingRequest(incoming(), reqId) &&
+        incoming().id == existing().id &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (isSignedIn() && existing().userId == request.auth.uid &&
+           existing().status == 'pending' &&
+           incoming().status == 'cancelled' &&
+           incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+        );
+      allow delete: if isValidId(reqId) && isAdmin();
+    }
+
+    match /schools/{schoolId} {
+      allow get: if isValidId(schoolId);
+      allow list: if isSignedIn() || true;
+      allow create: if isValidId(schoolId) && isAdmin() && isValidSchool(incoming(), schoolId) && incoming().updatedAt == request.time;
+      allow update: if isValidId(schoolId) && isAdmin() && isValidSchool(incoming(), schoolId) && incoming().id == existing().id && incoming().updatedAt == request.time;
+      allow delete: if isValidId(schoolId) && isAdmin();
+    }
+
+    match /announcements/{annId} {
+      allow get: if isValidId(annId);
+      allow list: if isSignedIn() || true;
+      allow create: if isValidId(annId) && isAdmin() && isValidAnnouncement(incoming(), annId) && incoming().createdAt == request.time;
+      allow update: if isValidId(annId) && isAdmin() && isValidAnnouncement(incoming(), annId) && incoming().id == existing().id && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(annId) && isAdmin();
+    }
+
+    match /targetedNotifications/{notifId} {
+      allow get: if isValidId(notifId) && isSignedIn();
+      allow list: if isSignedIn() && (resource.data.targetStream == 'all' || resource.data.targetStream is string);
+      allow create: if isValidId(notifId) && isAdmin() && isValidTargetedNotification(incoming(), notifId) && incoming().createdAt == request.time;
+      allow delete: if isValidId(notifId) && isAdmin();
+    }
+  }
+}

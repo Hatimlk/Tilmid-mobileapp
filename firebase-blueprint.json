@@ -1,0 +1,191 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil élève ou parent TILMID (données personnelles isolées par propriétaire)",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["student", "parent"] },
+        "firstName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "lastName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "email": { "type": "string", "maxLength": 160 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "whatsapp": { "type": "string", "minLength": 6, "maxLength": 24 },
+        "bacYear": { "type": "string", "enum": ["1ere_bac", "2eme_bac", "bachelier"] },
+        "bacStream": { "type": "string", "maxLength": 60 },
+        "regionalGrade": { "type": "number" },
+        "nationalGradeEstimate": { "type": "number" },
+        "generalGradeEstimate": { "type": "number" },
+        "interests": { "type": "array", "description": "Max 12 items" },
+        "preferredCities": { "type": "array", "description": "Max 10 items" },
+        "budgetType": { "type": "string", "enum": ["public_only", "public_and_semi", "private_possible"] },
+        "partnerCode": { "type": "string", "maxLength": 40 },
+        "tilmidPlan": { "type": "string", "enum": ["free", "informations", "economie", "sciences", "excellence"] },
+        "isTilmidAccompanied": { "type": "boolean" },
+        "followedSchoolIds": { "type": "array", "description": "Max 40 items" },
+        "language": { "type": "string", "enum": ["fr", "ar"] },
+        "privacyAccepted": { "type": "boolean" },
+        "onboardingCompleted": { "type": "boolean" },
+        "linkedStudentUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "firstName", "lastName", "city", "whatsapp", "bacStream", "privacyAccepted", "onboardingCompleted", "createdAt", "updatedAt"]
+    },
+    "ParentLink": {
+      "title": "ParentLink",
+      "description": "Lien d'accès en lecture seule pour un parent invité par l'élève",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "parentEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "inviteCode": { "type": "string", "minLength": 4, "maxLength": 24 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentUid", "studentName", "parentEmail", "inviteCode", "active", "createdAt", "updatedAt"]
+    },
+    "ApplicationRecord": {
+      "title": "ApplicationRecord",
+      "description": "Suivi d'une candidature à une école par l'élève",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "schoolName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "status": { "type": "string", "enum": ["to_prepare", "submitted", "preselected", "written_done", "oral", "admitted", "waitlist", "rejected"] },
+        "dossierNumber": { "type": "string", "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "advisorNote": { "type": "string", "maxLength": 600 },
+        "checkedDocs": { "type": "array", "description": "Max 20 items" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "schoolId", "schoolName", "status", "createdAt", "updatedAt"]
+    },
+    "VaultDocument": {
+      "title": "VaultDocument",
+      "description": "Métadonnées d'un document dans le coffre-fort de l'élève",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "docType": { "type": "string", "enum": ["cin", "releve_notes", "attestation_bac", "photo", "acte_naissance", "autre"] },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "storageUrl": { "type": "string", "maxLength": 1024 },
+        "fileSize": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "docType", "fileName", "createdAt"]
+    },
+    "CoachingRequest": {
+      "title": "CoachingRequest",
+      "description": "Demande d'accompagnement payant TILMID",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "whatsapp": { "type": "string", "minLength": 6, "maxLength": 24 },
+        "bacStream": { "type": "string", "maxLength": 60 },
+        "planId": { "type": "string", "enum": ["informations", "economie", "sciences", "excellence"] },
+        "partnerCode": { "type": "string", "maxLength": 40 },
+        "message": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["pending", "contacted", "active", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "studentName", "whatsapp", "planId", "status", "createdAt", "updatedAt"]
+    },
+    "School": {
+      "title": "School",
+      "description": "Fiche école post-bac au Maroc (gérée par l'administrateur)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shortName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "nameFr": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "nameAr": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "type": { "type": "string", "enum": ["public", "semi_public", "private", "military"] },
+        "domain": { "type": "string", "maxLength": 60 },
+        "officialSource": { "type": "string", "maxLength": 300 },
+        "lastUpdated": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "shortName", "nameFr", "nameAr", "type", "domain", "officialSource", "lastUpdated", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Annonce officielle publiée par l'administrateur",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "titleFr": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "titleAr": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "bodyFr": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "bodyAr": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "category": { "type": "string", "enum": ["ouverture", "resultats", "seuil", "info"] },
+        "schoolId": { "type": "string", "maxLength": 80 },
+        "officialSource": { "type": "string", "maxLength": 300 },
+        "publishedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "titleFr", "titleAr", "bodyFr", "bodyAr", "category", "publishedAt", "createdAt"]
+    },
+    "TargetedNotification": {
+      "title": "TargetedNotification",
+      "description": "Notification ciblée envoyée par l'administrateur",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "titleFr": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "titleAr": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "messageFr": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "messageAr": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "targetStream": { "type": "string", "maxLength": 60 },
+        "targetCity": { "type": "string", "maxLength": 80 },
+        "targetSchoolId": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "titleFr", "titleAr", "messageFr", "messageAr", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Profil personnel de l'élève ou du parent (accès propriétaire, parent lié en lecture, ou admin)"
+    },
+    "/users/{userId}/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/ApplicationRecord" },
+      "description": "Candidatures de l'élève"
+    },
+    "/users/{userId}/documents/{documentId}": {
+      "schema": { "$ref": "#/entities/VaultDocument" },
+      "description": "Coffre-fort de pièces justificatives de l'élève"
+    },
+    "/parentLinks/{studentUid}": {
+      "schema": { "$ref": "#/entities/ParentLink" },
+      "description": "Autorisation de lecture pour le parent invité"
+    },
+    "/coachingRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/CoachingRequest" },
+      "description": "Demandes d'accompagnement payant TILMID"
+    },
+    "/schools/{schoolId}": {
+      "schema": { "$ref": "#/entities/School" },
+      "description": "Catalogue des écoles post-bac géré par l'admin"
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Annonces officielles publiées par l'admin"
+    },
+    "/targetedNotifications/{notifId}": {
+      "schema": { "$ref": "#/entities/TargetedNotification" },
+      "description": "Notifications ciblées envoyées par l'admin"
+    }
+  }
+}

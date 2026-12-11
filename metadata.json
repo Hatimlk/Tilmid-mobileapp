@@ -1,0 +1,6 @@
+{
+  "name": "TILMID",
+  "description": "Application d'orientation post-bac au Maroc : annuaire des écoles, calendrier des concours, simulateur de seuils, suivi de candidatures et assistant Tilmid AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --tilmid-primary: #040FD9;
+    --tilmid-navy: #0D163D;
+    --tilmid-gold: #C9A24B;
+    --tilmid-cream: #F6F8FD;
+    --tilmid-muted: #646B82;
+  }
+
+  body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #F6F8FD;
+    color: #0D163D;
+    overflow-x: hidden;
+  }
+
+  html[dir="rtl"] body {
+    font-family: 'Cairo', 'Noto Kufi Arabic', 'DM Sans', sans-serif;
+  }
+
+  .dark body {
+    background-color: #090E23;
+    color: #F4F6FC;
+  }
+}
+
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+html[dir="rtl"] .font-display {
+  font-family: 'Noto Kufi Arabic', 'Cairo', serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Smooth focus visibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #040FD9;
+  outline-offset: 2px;
+}
+
+.dark button:focus-visible,
+.dark a:focus-visible,
+.dark input:focus-visible,
+.dark select:focus-visible,
+.dark textarea:focus-visible {
+  outline-color: #7A86FF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

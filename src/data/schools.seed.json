@@ -1,0 +1,861 @@
+[
+  {
+    "id": "fmp",
+    "shortName": "FMP",
+    "nameFr": "Facultés de Médecine et de Pharmacie",
+    "nameAr": "كليات الطب والصيدلة",
+    "type": "public",
+    "domain": "medecine",
+    "cities": ["Rabat", "Casablanca", "Fès", "Marrakech", "Oujda", "Tanger", "Agadir", "Béni Mellal", "Errachidia", "Laâyoune", "Guelmim"],
+    "acceptedStreams": ["pc", "svt", "sma", "smb", "agro", "bac_inter"],
+    "accessMode": "preselection_ecrit",
+    "durationYears": 6,
+    "feesFr": "Gratuit (enseignement public)",
+    "feesAr": "مجاني (التعليم العمومي)",
+    "feesNumericMax": 0,
+    "platform": "Cursus Sup",
+    "applyUrl": "https://www.cursussup.gov.ma",
+    "officialSource": "https://www.cursussup.gov.ma (Note ministérielle à vérifier)",
+    "lastUpdated": "2026-11-15",
+    "isExampleData": true,
+    "descriptionFr": "Formation des médecins et pharmaciens dans les facultés publiques du Royaume. Accès par présélection nationale suivie d'un concours écrit commun.",
+    "descriptionAr": "تكوين الأطباء والصيادلة في الكليات العمومية المغربية عبر الانتقاء الأولي ثم مباراة كتابية موحدة.",
+    "thresholdFormula": "75_nat_25_reg",
+    "thresholdsByStream": [
+      { "stream": "pc", "threshold2025Example": 12.0, "threshold2024Example": 12.5 },
+      { "stream": "svt", "threshold2025Example": 12.0, "threshold2024Example": 12.5 },
+      { "stream": "sma", "threshold2025Example": 12.0, "threshold2024Example": 12.5 },
+      { "stream": "smb", "threshold2025Example": 12.0, "threshold2024Example": 12.5 }
+    ],
+    "examStructure": [
+      { "subjectFr": "Sciences Naturelles (SVT)", "subjectAr": "علوم الحياة والأرض", "duration": "45 min", "coefficient": 1 },
+      { "subjectFr": "Physique", "subjectAr": "الفيزياء", "duration": "45 min", "coefficient": 1 },
+      { "subjectFr": "Chimie", "subjectAr": "الكيمياء", "duration": "45 min", "coefficient": 1 },
+      { "subjectFr": "Mathématiques", "subjectAr": "الرياضيات", "duration": "45 min", "coefficient": 1 }
+    ],
+    "requiredDocsFr": ["CIN", "Code Massar", "Relevés de notes Bac", "Attestation du Baccalauréat", "Photos d'identité"],
+    "requiredDocsAr": ["البطاقة الوطنية", "رمز مسار", "كشوف النقط", "شهادة البكالوريا", "صور شمسية"],
+    "careersFr": ["Médecin généraliste ou spécialiste", "Pharmacien d'officine ou industriel", "Recherche biomédicale", "Médecine hospitalo-universitaire"],
+    "careersAr": ["طبيب عام أو متخصص", "صيدلي", "البحث الطبي", "أستاذ باحث في الطب"],
+    "milestones": [
+      { "type": "ouverture", "date": "2027-06-15", "labelFr": "Ouverture candidatures Cursus Sup (à vérifier)", "labelAr": "فتح التسجيل في Cursus Sup (للمراجعة)" },
+      { "type": "cloture", "date": "2027-07-08", "labelFr": "Clôture dépôt en ligne (à vérifier)", "labelAr": "آخر أجل للتسجيل (للمراجعة)" },
+      { "type": "preselection", "date": "2027-07-16", "labelFr": "Affichage présélection (à vérifier)", "labelAr": "نتائج الانتقاء الأولي (للمراجعة)" },
+      { "type": "ecrit", "date": "2027-07-22", "labelFr": "Concours écrit commun (à vérifier)", "labelAr": "المباراة الكتابية الموحدة (للمراجعة)" },
+      { "type": "resultats", "date": "2027-07-26", "labelFr": "Résultats définitifs (à vérifier)", "labelAr": "النتائج النهائية (للمراجعة)" }
+    ]
+  },
+  {
+    "id": "fmd",
+    "shortName": "FMD",
+    "nameFr": "Facultés de Médecine Dentaire",
+    "nameAr": "كليات طب الأسنان",
+    "type": "public",
+    "domain": "medecine",
+    "cities": ["Rabat", "Casablanca"],
+    "acceptedStreams": ["pc", "svt", "sma", "smb", "agro", "bac_inter"],
+    "accessMode": "preselection_ecrit",
+    "durationYears": 6,
+    "feesFr": "Gratuit (enseignement public)",
+    "feesAr": "مجاني (التعليم العمومي)",
+    "feesNumericMax": 0,
+    "platform": "Cursus Sup",
+    "applyUrl": "https://www.cursussup.gov.ma",
+    "officialSource": "https://www.cursussup.gov.ma (à vérifier)",
+    "lastUpdated": "2026-11-15",
+    "isExampleData": true,
+    "descriptionFr": "Formation de chirurgiens-dentistes à Rabat et Casablanca avec concours commun avec la médecine.",
+    "descriptionAr": "تكوين أطباء جراحة الأسنان بالرباط والدار البيضاء عبر مباراة مشتركة.",
+    "thresholdFormula": "75_nat_25_reg",
+    "thresholdsByStream": [
+      { "stream": "pc", "threshold2025Example": 12.0, "threshold2024Example": 12.5 },
+      { "stream": "svt", "threshold2025Example": 12.0, "threshold2024Example": 12.5 },
+      { "stream": "sma", "threshold2025Example": 12.0, "threshold2024Example": 12.5 }
+    ],
+    "examStructure": [
+      { "subjectFr": "SVT / Physique / Chimie / Maths (QCM)", "subjectAr": "اختبار QCM في العلوم والرياضيات", "duration": "3h", "coefficient": 4 }
+    ],
+    "requiredDocsFr": ["CIN", "Code Massar", "Attestation du Baccalauréat", "Dossier médical après admission"],
+    "requiredDocsAr": ["البطاقة الوطنية", "رمز مسار", "شهادة البكالوريا", "الملف الطبي بعد القبول"],
+    "careersFr": ["Chirurgien-dentiste libéral", "Orthodontiste", "Chirurgie maxillo-faciale"],
+    "careersAr": ["طبيب أسنان", "أخصائي تقويم الأسنان", "جراحة الفم والأسنان"],
+    "milestones": [
+      { "type": "ouverture", "date": "2027-06-15", "labelFr": "Ouverture Cursus Sup (à vérifier)", "labelAr": "فتح التسجيل (للمراجعة)" },
+      { "type": "cloture", "date": "2027-07-08", "labelFr": "Clôture inscriptions (à vérifier)", "labelAr": "نهاية التسجيل (للمراجعة)" },
+      { "type": "ecrit", "date": "2027-07-22", "labelFr": "Concours écrit commun (à vérifier)", "labelAr": "المباراة الكتابية (للمراجعة)" }
+    ]
+  },
+  {
+    "id": "ensa",
+    "shortName": "ENSA",
+    "nameFr": "Écoles Nationales des Sciences Appliquées",
+    "nameAr": "المدارس الوطنية للعلوم التطبيقية",
+    "type": "public",
+    "domain": "ingenierie",
+    "cities": ["Tanger", "Agadir", "Oujda", "Marrakech", "Safi", "Fès", "Khouribga", "Kénitra", "Tétouan", "El Jadida", "Al Hoceima", "Béni Mellal", "Berrechid"],
+    "acceptedStreams": ["sma", "smb", "pc", "svt", "ste", "stm", "bac_pro", "bac_inter"],
+    "accessMode": "preselection_ecrit",
+    "durationYears": 5,
+    "feesFr": "Gratuit (enseignement public)",
+    "feesAr": "مجاني (التعليم العمومي)",
+    "feesNumericMax": 0,
+    "platform": "ENSA Maroc (ensa-concours.ma)",
+    "applyUrl": "https://www.ensa-concours.ma",
+    "officialSource": "https://www.ensa-concours.ma (à vérifier)",
+    "lastUpdated": "2026-11-18",
+    "isExampleData": true,
+    "descriptionFr": "Réseau de 13 écoles d'ingénieurs d'État accessibles dès le bac (2 ans de cycle préparatoire intégré + 3 ans de cycle ingénieur).",
+    "descriptionAr": "شبكة من 13 مدرسة وطنية لتكوين مهندسي الدولة في 5 سنوات بعد البكالوريا.",
+    "thresholdFormula": "75_nat_25_reg",
+    "thresholdsByStream": [
+      { "stream": "sma", "threshold2025Example": 12.2, "threshold2024Example": 12.0 },
+      { "stream": "smb", "threshold2025Example": 12.2, "threshold2024Example": 12.0 },
+      { "stream": "pc", "threshold2025Example": 14.5, "threshold2024Example": 14.8 },
+      { "stream": "svt", "threshold2025Example": 15.8, "threshold2024Example": 16.0 },
+      { "stream": "ste", "threshold2025Example": 14.0, "threshold2024Example": 14.2 }
+    ],
+    "examStructure": [
+      { "subjectFr": "Mathématiques", "subjectAr": "الرياضيات", "duration": "1h 30", "coefficient": 1 },
+      { "subjectFr": "Physique et Chimie", "subjectAr": "الفيزياء والكيمياء", "duration": "1h 30", "coefficient": 1 }
+    ],
+    "requiredDocsFr": ["CIN", "Code Massar", "Fiche de candidature imprimée", "Relevé de notes original après admission"],
+    "requiredDocsAr": ["البطاقة الوطنية", "رمز مسار", "استمارة الترشيح", "كشف النقط الأصلي"],
+    "careersFr": ["Ingénieur Génie Logiciel & IA", "Ingénieur Réseaux & Cybersécurité", "Génie Civil", "Génie Industriel"],
+    "careersAr": ["مهندس معلوميات وذكاء اصطناعي", "مهندس الشبكات والأمن السيبراني", "الهندسة المدنية والصناعية"],
+    "milestones": [
+      { "type": "ouverture", "date": "2027-06-10", "labelFr": "Ouverture portail ENSA (à vérifier)", "labelAr": "فتح بوابة ENSA (للمراجعة)" },
+      { "type": "cloture", "date": "2027-07-05", "labelFr": "Date limite de candidature (à vérifier)", "labelAr": "آخر أجل للترشيح (للمراجعة)" },
+      { "type": "preselection", "date": "2027-07-12", "labelFr": "Seuils et convocation (à vérifier)", "labelAr": "الانتقاء الأولي (للمراجعة)" },
+      { "type": "ecrit", "date": "2027-07-18", "labelFr": "Concours écrit ENSA (à vérifier)", "labelAr": "المباراة الكتابية ENSA (للمراجعة)" },
+      { "type": "resultats", "date": "2027-07-23", "labelFr": "Résultats & listes d'attente (à vérifier)", "labelAr": "النتائج النهائية (للمراجعة)" }
+    ]
+  },
+  {
+    "id": "ensam",
+    "shortName": "ENSAM",
+    "nameFr": "École Nationale Supérieure d'Arts et Métiers",
+    "nameAr": "المدرسة الوطنية العليا للفنون والمهن",
+    "type": "public",
+    "domain": "ingenierie",
+    "cities": ["Meknès", "Casablanca", "Rabat"],
+    "acceptedStreams": ["sma", "smb", "pc", "ste", "stm", "svt", "bac_pro", "bac_inter"],
+    "accessMode": "preselection_ecrit",
+    "durationYears": 5,
+    "feesFr": "Gratuit (enseignement public)",
+    "feesAr": "مجاني (التعليم العمومي)",
+    "feesNumericMax": 0,
+    "platform": "ENSAM Concours",
+    "applyUrl": "https://www.ensam-concours.ma",
+    "officialSource": "https://www.ensam-concours.ma (à vérifier)",
+    "lastUpdated": "2026-11-18",
+    "isExampleData": true,
+    "descriptionFr": "Formation d'ingénieurs d'État polyvalents en génie mécanique, industriel, électromécanique, aéronautique et intelligence artificielle.",
+    "descriptionAr": "تكوين مهندسي الدولة في الهندسة الميكانيكية والصناعية والذكاء الاصطناعي.",
+    "thresholdFormula": "75_nat_25_reg",
+    "thresholdsByStream": [
+      { "stream": "sma", "threshold2025Example": 12.5, "threshold2024Example": 12.8 },
+      { "stream": "smb", "threshold2025Example": 12.5, "threshold2024Example": 12.8 },
+      { "stream": "pc", "threshold2025Example": 15.2, "threshold2024Example": 15.5 },
+      { "stream": "ste", "threshold2025Example": 13.8, "threshold2024Example": 14.0 },
+      { "stream": "stm", "threshold2025Example": 13.8, "threshold2024Example": 14.0 }
+    ],
+    "examStructure": [
+      { "subjectFr": "Mathématiques", "subjectAr": "الرياضيات", "duration": "1h 30", "coefficient": 1 },
+      { "subjectFr": "Physique et Chimie", "subjectAr": "الفيزياء والكيمياء", "duration": "1h 30", "coefficient": 1 }
+    ],
+    "requiredDocsFr": ["CIN", "Code Massar", "Convocation au concours", "Original du Bac à l'inscription"],
+    "requiredDocsAr": ["البطاقة الوطنية", "رمز مسار", "استدعاء المباراة", "شهادة البكالوريا الأصلية"],
+    "careersFr": ["Ingénieur Arts & Métiers", "Chef de projet automobile / aéronautique", "Ingénieur Data & Industrie 4.0"],
+    "careersAr": ["مهندس دولة الفنون والمهن", "مهندس صناعة السيارات والطيران", "مهندس الصناعة 4.0"],
+    "milestones": [
+      { "type": "ouverture", "date": "2027-06-12", "labelFr": "Ouverture plateforme ENSAM (à vérifier)", "labelAr": "فتح التسجيل ENSAM (للمراجعة)" },
+      { "type": "cloture", "date": "2027-07-06", "labelFr": "Clôture candidatures (à vérifier)", "labelAr": "آخر أجل للتسجيل (للمراجعة)" },
+      { "type": "ecrit", "date": "2027-07-20", "labelFr": "Concours écrit ENSAM (à vérifier)", "labelAr": "المباراة الكتابية (للمراجعة)" }
+    ]
+  },
+  {
+    "id": "encg",
+    "shortName": "ENCG",
+    "nameFr": "Écoles Nationales de Commerce et de Gestion (TAFEM)",
+    "nameAr": "المدارس الوطنية للتجارة والتسيير",
+    "type": "public",
+    "domain": "commerce",
+    "cities": ["Settat", "Tanger", "Agadir", "Marrakech", "Oujda", "Kénitra", "El Jadida", "Fès", "Casablanca", "Dakhla", "Béni Mellal", "Meknès"],
+    "acceptedStreams": ["eco", "gc", "sma", "smb", "pc", "svt", "bac_inter"],
+    "accessMode": "preselection_ecrit",
+    "durationYears": 5,
+    "feesFr": "Gratuit (enseignement public)",
+    "feesAr": "مجاني (التعليم العمومي)",
+    "feesNumericMax": 0,
+    "platform": "TAFEM (tafem.ma)",
+    "applyUrl": "https://www.tafem.ma",
+    "officialSource": "https://www.tafem.ma (à vérifier)",
+    "lastUpdated": "2026-11-20",
+    "isExampleData": true,
+    "descriptionFr": "Réseau de 12 grandes écoles publiques de management, finance, audit et marketing accessibles via le concours national TAFEM.",
+    "descriptionAr": "شبكة من 12 مدرسة عليا للتجارة والتسيير والمالية عبر مباراة TAFEM الوطنية.",
+    "thresholdFormula": "75_nat_25_reg",
+    "thresholdsByStream": [
+      { "stream": "eco", "threshold2025Example": 12.5, "threshold2024Example": 12.8 },
+      { "stream": "gc", "threshold2025Example": 13.0, "threshold2024Example": 13.2 },
+      { "stream": "pc", "threshold2025Example": 14.0, "threshold2024Example": 14.2 },
+      { "stream": "sma", "threshold2025Example": 12.0, "threshold2024Example": 12.0 }
+    ],
+    "examStructure": [
+      { "subjectFr": "Mémorisation & Résolution de problèmes", "subjectAr": "الذاكرة وحل المسائل", "duration": "45 min", "coefficient": 1 },
+      { "subjectFr": "Culture générale & Langues (FR/EN)", "subjectAr": "الثقافة العامة واللغات", "duration": "45 min", "coefficient": 1 }
+    ],
+    "requiredDocsFr": ["CIN", "Code Massar", "Fiche de choix d'affectation", "Attestation du Baccalauréat"],
+    "requiredDocsAr": ["البطاقة الوطنية", "رمز مسار", "بطاقة اختيارات المدن", "شهادة البكالوريا"],
+    "careersFr": ["Auditeur financier", "Contrôleur de gestion", "Chef de produit marketing", "Consultant en stratégie"],
+    "careersAr": ["مدقق مالي", "مراقب التسيير", "مدير التسويق", "مستشار في التدبير"],
+    "milestones": [
+      { "type": "ouverture", "date": "2027-06-14", "labelFr": "Ouverture TAFEM (à vérifier)", "labelAr": "فتح التسجيل TAFEM (للمراجعة)" },
+      { "type": "cloture", "date": "2027-07-04", "labelFr": "Clôture TAFEM (à vérifier)", "labelAr": "إغلاق التسجيل (للمراجعة)" },
+      { "type": "ecrit", "date": "2027-07-19", "labelFr": "Épreuve écrite TAFEM (à vérifier)", "labelAr": "مباراة TAFEM الكتابية (للمراجعة)" }
+    ]
+  },
+  {
+    "id": "iscae",
+    "shortName": "ISCAE",
+    "nameFr": "Institut Supérieur de Commerce et d'Administration des Entreprises",
+    "nameAr": "المعهد العالي للتجارة وإدارة المقاولات",
+    "type": "public",
+    "domain": "commerce",
+    "cities": ["Casablanca", "Rabat"],
+    "acceptedStreams": ["sma", "smb", "pc", "eco", "gc", "svt", "bac_inter"],
+    "accessMode": "preselection_ecrit_oral",
+    "durationYears": 5,
+    "feesFr": "Gratuit (enseignement public)",
+    "feesAr": "مجاني (التعليم العمومي)",
+    "feesNumericMax": 0,
+    "platform": "Portail ISCAE",
+    "applyUrl": "https://www.groupeiscae.ma",
+    "officialSource": "https://www.groupeiscae.ma (à vérifier)",
+    "lastUpdated": "2026-11-12",
+    "isExampleData": true,
+    "descriptionFr": "Grande école publique de commerce et finance (Grande École après CPGE, ou cycle Licence/Bachelor sur concours post-bac selon filières).",
+    "descriptionAr": "مؤسسة عمومية رائدة في التجارة وإدارة المقاولات بالدار البيضاء والرباط.",
+    "thresholdFormula": "general_moyenne",
+    "thresholdsByStream": [
+      { "stream": "eco", "threshold2025Example": 15.0, "threshold2024Example": 15.2 },
+      { "stream": "pc", "threshold2025Example": 15.5, "threshold2024Example": 15.5 },
+      { "stream": "sma", "threshold2025Example": 14.5, "threshold2024Example": 14.5 }
+    ],
+    "examStructure": [
+      { "subjectFr": "Mathématiques & Logique", "subjectAr": "الرياضيات والمنطق", "duration": "1h 30", "coefficient": 2 },
+      { "subjectFr": "Français & Anglais", "subjectAr": "الفرنسية والإنجليزية", "duration": "1h 30", "coefficient": 2 },
+      { "subjectFr": "Entretien oral de motivation", "subjectAr": "مقابلة شفوية", "duration": "25 min", "coefficient": 2 }
+    ],
+    "requiredDocsFr": ["Relevés 1re et 2e Bac", "CIN", "Frais de dossier concours", "CV / Lettre"],
+    "requiredDocsAr": ["كشوف نقط الأولى والثانية باك", "البطاقة الوطنية", "رسوم الملف"],
+    "careersFr": ["Banque d'affaires", "Expertise comptable", "Conseil en management", "Finance internationale"],
+    "careersAr": ["التمويل والبنوك", "الخبرة المحاسباتية", "استشارة الإدارة"],
+    "milestones": [
+      { "type": "ouverture", "date": "2027-05-20", "labelFr": "Ouverture Bachelor/Concours ISCAE (à vérifier)", "labelAr": "فتح التسجيل ISCAE (للمراجعة)" },
+      { "type": "cloture", "date": "2027-06-25", "labelFr": "Clôture dossiers (à vérifier)", "labelAr": "آخر أجل للملفات (للمراجعة)" },
+      { "type": "oral", "date": "2027-07-14", "labelFr": "Entretiens oraux (à vérifier)", "labelAr": "المقابلات الشفوية (للمراجعة)" }
+    ]
+  },
+  {
+    "id": "ena",
+    "shortName": "ENA",
+    "nameFr": "Écoles Nationales d'Architecture",
+    "nameAr": "المدارس الوطنية للهندسة المعمارية",
+    "type": "public",
+    "domain": "architecture",
+    "cities": ["Rabat", "Fès", "Tétouan", "Marrakech", "Agadir", "Oujda"],
+    "acceptedStreams": ["sma", "smb", "pc", "svt", "ste", "stm", "eco", "bac_inter"],
+    "accessMode": "preselection_ecrit_oral",
+    "durationYears": 6,
+    "feesFr": "Gratuit · Frais de concours ~100 MAD (à vérifier)",
+    "feesAr": "مجاني · رسوم المباراة حوالي 100 درهم (للمراجعة)",
+    "feesNumericMax": 0,
+    "platform": "Concours ENA Maroc",
+    "applyUrl": "https://www.concoursena.ma",
+    "officialSource": "https://www.concoursena.ma (à vérifier)",
+    "lastUpdated": "2026-11-18",
+    "isExampleData": true,
+    "descriptionFr": "Formation d'architectes diplômés d'État en 6 ans. Épreuves écrites, expression plastique/dessin et entretien oral devant jury.",
+    "descriptionAr": "تكوين مهندسي الدولة المعماريين في 6 سنوات عبر مباراة كتابية واختبار الرسم ومقابلة شفوية.",
+    "thresholdFormula": "75_nat_25_reg",
+    "thresholdsByStream": [
+      { "stream": "sma", "threshold2025Example": 14.5, "threshold2024Example": 14.2 },
+      { "stream": "pc", "threshold2025Example": 15.4, "threshold2024Example": 15.6 },
+      { "stream": "svt", "threshold2025Example": 15.8, "threshold2024Example": 16.0 }
+    ],
+    "examStructure": [
+      { "subjectFr": "QCM Culture Architecturale & Logique", "subjectAr": "اختبار الثقافة المعمارية والمنطق", "duration": "1h", "coefficient": 1 },
+      { "subjectFr": "Expression plastique / Dessin", "subjectAr": "التعبير التشكيلي والرسم", "duration": "1h 30", "coefficient": 2 },
+      { "subjectFr": "Entretien oral", "subjectAr": "المقابلة الشفوية", "duration": "15 min", "coefficient": 2 }
+    ],
+    "requiredDocsFr": ["CIN", "Reçu de paiement des frais de concours", "Fiche d'inscription", "Matériel de dessin le jour J"],
+    "requiredDocsAr": ["البطاقة الوطنية", "وصل الأداء", "استمارة التسجيل", "أدوات الرسم"],
+    "careersFr": ["Architecte DENA", "Urbaniste", "Architecte d'intérieur & Patrimoine"],
+    "careersAr": ["مهندس معماري", "مخطط حضري", "مصمم معماري"],
+    "milestones": [
+      { "type": "ouverture", "date": "2027-06-08", "labelFr": "Ouverture ENA Maroc (à vérifier)", "labelAr": "فتح التسجيل ENA (للمراجعة)" },
+      { "type": "cloture", "date": "2027-07-02", "labelFr": "Clôture ENA (à vérifier)", "labelAr": "نهاية التسجيل ENA (للمراجعة)" },
+      { "type": "ecrit", "date": "2027-07-17", "labelFr": "Écrit & Dessin ENA (à vérifier)", "labelAr": "الكتابي والرسم ENA (للمراجعة)" },
+      { "type": "oral", "date": "2027-07-27", "labelFr": "Oraux ENA (à vérifier)", "labelAr": "الشفوي ENA (للمراجعة)" }
+    ]
+  },
+  {
+    "id": "cpge",
+    "shortName": "CPGE",
+    "nameFr": "Classes Préparatoires aux Grandes Écoles",
+    "nameAr": "الأقسام التحضيرية للمدارس العليا",
+    "type": "public",
+    "domain": "ingenierie",
+    "cities": ["Rabat", "Casablanca", "Marrakech", "Fès", "Tanger", "Agadir", "Meknès", "Oujda", "Kénitra", "Tétouan", "Safi", "Settat"],
+    "acceptedStreams": ["sma", "smb", "pc", "ste", "stm", "eco", "gc", "bac_inter"],
+    "accessMode": "dossier",
+    "durationYears": 2,
+    "feesFr": "Gratuit · Internat public disponible",
+    "feesAr": "مجاني · داخلية متوفرة",
+    "feesNumericMax": 0,
+    "platform": "Portail CPGE / Massar",
+    "applyUrl": "https://www.cpge.ac.ma",
+    "officialSource": "https://www.cpge.ac.ma (à vérifier)",
+    "lastUpdated": "2026-11-18",
+    "isExampleData": true,
+    "descriptionFr": "2 années intensives (MPSI, PCSI, TSI, ECS, ECT) préparant au CNC marocain (EMI, EHTP, INPT, ENSIAS) et aux concours français.",
+    "descriptionAr": "سنتان تحضيريتان للولوج إلى كبرى مدارس المهندسين والتجارة عبر المباراة الوطنية المشتركة.",
+    "thresholdFormula": "general_moyenne",
+    "thresholdsByStream": [
+      { "stream": "sma", "threshold2025Example": 14.5, "threshold2024Example": 14.2 },
+      { "stream": "pc", "threshold2025Example": 16.0, "threshold2024Example": 16.2 },
+      { "stream": "ste", "threshold2025Example": 14.0, "threshold2024Example": 14.2 },
+      { "stream": "eco", "threshold2025Example": 14.5, "threshold2024Example": 14.8 }
+    ],
+    "examStructure": [
+      { "subjectFr": "Sélection sur dossier Massar (formule N4)", "subjectAr": "انتقاء بناء على نقط مسار", "duration": "Dossier", "coefficient": 1 }
+    ],
+    "requiredDocsFr": ["Fiche de vœux validée sur Massar", "CIN", "Relevés 1re et 2e Bac", "Dossier d'internat"],
+    "requiredDocsAr": ["بطاقة الرغبات عبر مسار", "البطاقة الوطنية", "كشوف النقط", "ملف الداخلية"],
+    "careersFr": ["EMI / EHTP / INPT / ENSIAS", "Grandes Écoles d'Ingénieurs françaises (X, Mines, Centrale)", "ISCAE / HEC"],
+    "careersAr": ["المدارس العليا للمهندسين (EMI, EHTP, INPT)", "مدارس المهندسين الفرنسية", "المعهد العالي للتجارة"],
+    "milestones": [
+      { "type": "ouverture", "date": "2027-05-25", "labelFr": "Ouverture vœux CPGE (à vérifier)", "labelAr": "فتح التوجيه للأقسام التحضيرية (للمراجعة)" },
+      { "type": "cloture", "date": "2027-06-20", "labelFr": "Clôture vœux CPGE (à vérifier)", "labelAr": "آخر أجل للأقسام التحضيرية (للمراجعة)" },
+      { "type": "resultats", "date": "2027-07-09", "labelFr": "1re liste principale CPGE (à vérifier)", "labelAr": "اللائحة الرئيسية الأولى (للمراجعة)" }
+    ]
+  },
+  {
+    "id": "est",
+    "shortName": "EST",
+    "nameFr": "Écoles Supérieures de Technologie",
+    "nameAr": "المدارس العليا للتكنولوجيا",
+    "type": "public",
+    "domain": "technologie",
+    "cities": ["Casablanca", "Fès", "Agadir", "Meknès", "Oujda", "Safi", "Salé", "Kénitra", "Béni Mellal", "Nador", "Laâyoune"],
+    "acceptedStreams": ["sma", "smb", "pc", "svt", "ste", "stm", "eco", "gc", "bac_pro", "bac_inter"],
+    "accessMode": "dossier",
+    "durationYears": 2,
+    "feesFr": "Gratuit (DUT en 2 ans, passerelle Licence/Ingénieur)",
+    "feesAr": "مجاني (دبلوم جامعي تقني في سنتين)",
+    "feesNumericMax": 0,
+    "platform": "Tawjihi (tawjihi.ma)",
+    "applyUrl": "https://www.tawjihi.ma",
+    "officialSource": "https://www.tawjihi.ma (à vérifier)",
+    "lastUpdated": "2026-11-14",
+    "isExampleData": true,
+    "descriptionFr": "Formation courte professionnalisante (DUT en 2 ans) en génie informatique, génie électrique, techniques de management, génie civil, etc.",
+    "descriptionAr": "تكوين مهني عالي في سنتين (DUT) في المعلوميات والهندسة الكهربائية والتدبير.",
+    "thresholdFormula": "75_nat_25_reg",
+    "thresholdsByStream": [
+      { "stream": "pc", "threshold2025Example": 12.8, "threshold2024Example": 13.0 },
+      { "stream": "ste", "threshold2025Example": 12.0, "threshold2024Example": 12.2 },
+      { "stream": "eco", "threshold2025Example": 12.5, "threshold2024Example": 12.6 }
+    ],
+    "examStructure": [
+      { "subjectFr": "Sélection uniquement sur dossier (notes du Bac)", "subjectAr": "انتقاء مباشر بناء على نقط البكالوريا", "duration": "Dossier", "coefficient": 1 }
+    ],
+    "requiredDocsFr": ["Candidature Tawjihi", "CIN", "Attestation du Baccalauréat", "Relevé de notes"],
+    "requiredDocsAr": ["الترشيح عبر توجيهي", "البطاقة الوطنية", "شهادة البكالوريا"],
+    "careersFr": ["Technicien supérieur", "Passerelle vers ENSA / ENSAM / FST (Bac+3/+5)", "Développeur / Assistant manager"],
+    "careersAr": ["تقني متخصص عالي", "متابعة الدراسة في ENSA أو الإجازة المهنية"],
+    "milestones": [
+      { "type": "ouverture", "date": "2027-06-18", "labelFr": "Ouverture Tawjihi EST/FST (à vérifier)", "labelAr": "فتح منصة توجيهي (للمراجعة)" },
+      { "type": "cloture", "date": "2027-07-10", "labelFr": "Clôture choix Tawjihi (à vérifier)", "labelAr": "نهاية اختيارات توجيهي (للمراجعة)" },
+      { "type": "resultats", "date": "2027-07-21", "labelFr": "Phase 1 réponses Tawjihi (à vérifier)", "labelAr": "نتائج المرحلة الأولى توجيهي (للمراجعة)" }
+    ]
+  },
+  {
+    "id": "enset",
+    "shortName": "ENSET",
+    "nameFr": "Écoles Normales Supérieures de l'Enseignement Technique",
+    "nameAr": "المدارس العليا لأساتذة التعليم التقني",
+    "type": "public",
+    "domain": "informatique",
+    "cities": ["Mohammedia", "Rabat"],
+    "acceptedStreams": ["sma", "smb", "pc", "ste", "stm", "eco", "gc", "bac_pro"],
+    "accessMode": "dossier",
+    "durationYears": 3,
+    "feesFr": "Gratuit (DUT / Bachelor / Cycle Ingénieur)",
+    "feesAr": "مجاني",
+    "feesNumericMax": 0,
+    "platform": "Portail ENSET / Université",
+    "applyUrl": "https://www.enset-media.ac.ma",
+    "officialSource": "https://www.enset-media.ac.ma (à vérifier)",
+    "lastUpdated": "2026-11-10",
+    "isExampleData": true,
+    "descriptionFr": "Formations technologiques, Licence/Bachelor en génie logiciel, cybersécurité, génie électrique et sciences économiques.",
+    "descriptionAr": "تكوينات تكنولوجية عليا وإجازات مهنية وهندسة بالمحمدية والرباط.",
+    "thresholdFormula": "75_nat_25_reg",
+    "thresholdsByStream": [
+      { "stream": "sma", "threshold2025Example": 12.5, "threshold2024Example": 12.8 },
+      { "stream": "pc", "threshold2025Example": 13.5, "threshold2024Example": 13.8 },
+      { "stream": "ste", "threshold2025Example": 12.5, "threshold2024Example": 12.6 }
+    ],
+    "examStructure": [
+      { "subjectFr": "Étude de dossier (et test selon filière)", "subjectAr": "دراسة الملف", "duration": "Dossier", "coefficient": 1 }
+    ],
+    "requiredDocsFr": ["CIN", "Relevés Bac", "Fiche de préinscription"],
+    "requiredDocsAr": ["البطاقة الوطنية", "كشوف النقط", "وصل التسجيل القبلي"],
+    "careersFr": ["Ingénieur d'État (après cycle ingénieur)", "Développeur Full-Stack", "Enseignant technique"],
+    "careersAr": ["مهندس دولة", "مطور برمجيات", "أستاذ التعليم التقني"],
+    "milestones": [
+      { "type": "ouverture", "date": "2027-06-20", "labelFr": "Préinscription ENSET (à vérifier)", "labelAr": "التسجيل القبلي ENSET (للمراجعة)" },
+      { "type": "cloture", "date": "2027-07-12", "labelFr": "Clôture ENSET (à vérifier)", "labelAr": "نهاية التسجيل (للمراجعة)" }
+    ]
+  },
+  {
+    "id": "ens",
+    "shortName": "ENS",
+    "nameFr": "Écoles Normales Supérieures (Licences d'Éducation)",
+    "nameAr": "المدارس العليا للأساتذة (إجازات التربية)",
+    "type": "public",
+    "domain": "enseignement",
+    "cities": ["Rabat", "Casablanca", "Marrakech", "Fès", "Tétouan", "Meknès"],
+    "acceptedStreams": ["sma", "smb", "pc", "svt", "eco", "lettres", "sh", "bac_inter"],
+    "accessMode": "preselection_ecrit_oral",
+    "durationYears": 3,
+    "feesFr": "Gratuit · Bourse d'excellence enseignement (à vérifier)",
+    "feesAr": "مجاني · منحة خاصة بمسالك التربية (للمراجعة)",
+    "feesNumericMax": 0,
+    "platform": "Cursus Sup",
+    "applyUrl": "https://www.cursussup.gov.ma",
+    "officialSource": "https://www.cursussup.gov.ma (à vérifier)",
+    "lastUpdated": "2026-11-12",
+    "isExampleData": true,
+    "descriptionFr": "Cycle de Licence en Éducation (CLE) préparant aux métiers de l'enseignement primaire et secondaire avec stage rémunéré.",
+    "descriptionAr": "سلك الإجازة في التربية لإعداد أطر التدريس بالتعليم الابتدائي والثانوي.",
+    "thresholdFormula": "75_nat_25_reg",
+    "thresholdsByStream": [
+      { "stream": "lettres", "threshold2025Example": 12.5, "threshold2024Example": 12.6 },
+      { "stream": "pc", "threshold2025Example": 13.0, "threshold2024Example": 13.2 },
+      { "stream": "svt", "threshold2025Example": 13.0, "threshold2024Example": 13.2 }
+    ],
+    "examStructure": [
+      { "subjectFr": "Test de spécialité & Langue", "subjectAr": "اختبار التخصص واللغة", "duration": "1h 30", "coefficient": 1 },
+      { "subjectFr": "Entretien oral pédagogique", "subjectAr": "مقابلة شفوية تربوية", "duration": "15 min", "coefficient": 1 }
+    ],
+    "requiredDocsFr": ["Candidature Cursus Sup", "CIN", "Attestation du Bac", "Relevés de notes"],
+    "requiredDocsAr": ["الترشيح عبر Cursus Sup", "البطاقة الوطنية", "شهادة البكالوريا"],
+    "careersFr": ["Professeur de l'enseignement secondaire", "Professeur du primaire", "Inspecteur / Cadre pédagogique"],
+    "careersAr": ["أستاذ التعليم الثانوي", "أستاذ التعليم الابتدائي", "مفتش تربوي"],
+    "milestones": [
+      { "type": "ouverture", "date": "2027-06-16", "labelFr": "Ouverture CLE sur Cursus Sup (à vérifier)", "labelAr": "فتح إجازات التربية (للمراجعة)" },
+      { "type": "cloture", "date": "2027-07-11", "labelFr": "Clôture CLE (à vérifier)", "labelAr": "نهاية التسجيل (للمراجعة)" }
+    ]
+  },
+  {
+    "id": "ispits",
+    "shortName": "ISPITS",
+    "nameFr": "Instituts Supérieurs des Professions Infirmières et Techniques de Santé",
+    "nameAr": "المعاهد العليا للمهن التمريضية وتقنيات الصحة",
+    "type": "public",
+    "domain": "paramedical",
+    "cities": ["Rabat", "Casablanca", "Marrakech", "Fès", "Agadir", "Tanger", "Oujda", "Meknès", "Tétouan", "Errachidia", "Laâyoune"],
+    "acceptedStreams": ["pc", "svt", "sma", "smb", "agro", "lettres", "sh", "bac_inter"],
+    "accessMode": "preselection_ecrit_oral",
+    "durationYears": 3,
+    "feesFr": "Gratuit (Ministère de la Santé)",
+    "feesAr": "مجاني (وزارة الصحة)",
+    "feesNumericMax": 0,
+    "platform": "Portail ISPITS Santé",
+    "applyUrl": "https://ispits.sante.gov.ma",
+    "officialSource": "https://ispits.sante.gov.ma (à vérifier)",
+    "lastUpdated": "2026-11-15",
+    "isExampleData": true,
+    "descriptionFr": "Licence professionnelle en soins infirmiers, sage-femme, kinésithérapie, radiologie, laboratoire et orthophonie.",
+    "descriptionAr": "إجازة مهنية في التمريض، القبالة، الترويض الطبي، الأشعة والمختبر.",
+    "thresholdFormula": "75_nat_25_reg",
+    "thresholdsByStream": [
+      { "stream": "svt", "threshold2025Example": 13.0, "threshold2024Example": 13.2 },
+      { "stream": "pc", "threshold2025Example": 13.0, "threshold2024Example": 13.2 },
+      { "stream": "sh", "threshold2025Example": 13.5, "threshold2024Example": 13.5 }
+    ],
+    "examStructure": [
+      { "subjectFr": "Épreuve écrite de spécialité (SVT / Physique / Philo selon filière)", "subjectAr": "اختبار كتابي في التخصص", "duration": "2h", "coefficient": 2 },
+      { "subjectFr": "Test d'aptitude / Entretien oral", "subjectAr": "اختبار الأهلية والمقابلة الشفوية", "duration": "15 min", "coefficient": 1 }
+    ],
+    "requiredDocsFr": ["CIN", "Formulaire de préinscription ISPITS", "Relevé de notes", "Certificat médical à l'admission"],
+    "requiredDocsAr": ["البطاقة الوطنية", "استمارة التسجيل", "كشف النقط", "شهادة طبية"],
+    "careersFr": ["Infirmier polyvalent / anesthésie", "Kinésithérapeute", "Sage-femme", "Technicien de laboratoire"],
+    "careersAr": ["ممرض متعدد التخصصات", "مروض طبي", "قابلة", "تقني المختبر"],
+    "milestones": [
+      { "type": "ouverture", "date": "2027-07-01", "labelFr": "Ouverture portail ISPITS (à vérifier)", "labelAr": "فتح التسجيل ISPITS (للمراجعة)" },
+      { "type": "cloture", "date": "2027-07-18", "labelFr": "Clôture ISPITS (à vérifier)", "labelAr": "آخر أجل ISPITS (للمراجعة)" },
+      { "type": "ecrit", "date": "2027-07-28", "labelFr": "Épreuve écrite ISPITS (à vérifier)", "labelAr": "المباراة الكتابية ISPITS (للمراجعة)" }
+    ]
+  },
+  {
+    "id": "ifmias",
+    "shortName": "IFMIAS / IFMSAS",
+    "nameFr": "Instituts de Formation aux Métiers de l'Industrie & Paramédical (IFMSAS)",
+    "nameAr": "معاهد التكوين في مهن الصناعة والمهن الصحية",
+    "type": "semi_public",
+    "domain": "technologie",
+    "cities": ["Casablanca", "Tanger", "Kénitra", "Rabat", "Oujda", "Meknès"],
+    "acceptedStreams": ["pc", "svt", "ste", "stm", "bac_pro"],
+    "accessMode": "dossier",
+    "durationYears": 2,
+    "feesFr": "Public/Délégué · Frais modérés selon institut (à vérifier)",
+    "feesAr": "عمومي/شبه عمومي · رسوم رمزية حسب المعهد (للمراجعة)",
+    "feesNumericMax": 3000,
+    "platform": "Portails IFMIA / IFMSAS",
+    "applyUrl": "https://www.ifmia-sa.ma",
+    "officialSource": "https://www.ifmia-sa.ma (à vérifier)",
+    "lastUpdated": "2026-11-10",
+    "isExampleData": true,
+    "descriptionFr": "Formations spécialisées à forte employabilité dans l'industrie automobile/aéronautique (IFMIA/ISMALA) et les métiers d'auxiliaires de santé (IFMSAS).",
+    "descriptionAr": "تكوينات متخصصة عالية التشغيلية في مهن السيارات والطيران والمهن المساعدة للصحة.",
+    "thresholdFormula": "general_moyenne",
+    "thresholdsByStream": [
+      { "stream": "ste", "threshold2025Example": 11.5, "threshold2024Example": 11.5 },
+      { "stream": "pc", "threshold2025Example": 11.5, "threshold2024Example": 11.5 },
+      { "stream": "bac_pro", "threshold2025Example": 11.0, "threshold2024Example": 11.0 }
+    ],
+    "examStructure": [
+      { "subjectFr": "Étude de dossier + Test psychotechnique / Entretien", "subjectAr": "دراسة الملف واختبار تقني ومقابلة", "duration": "1h", "coefficient": 1 }
+    ],
+    "requiredDocsFr": ["CIN", "Attestation du Baccalauréat", "Relevés de notes", "CV"],
+    "requiredDocsAr": ["البطاقة الوطنية", "شهادة البكالوريا", "كشف النقط"],
+    "careersFr": ["Technicien spécialisé automobile & aéronautique", "Automaticien industriel", "Assistant de soins / Ambulancier"],
+    "careersAr": ["تقني متخصص في السيارات والطيران", "مؤطر تقني", "مساعد صحي"],
+    "milestones": [
+      { "type": "ouverture", "date": "2027-06-15", "labelFr": "Ouverture inscriptions IFMIA/IFMSAS (à vérifier)", "labelAr": "فتح التسجيل (للمراجعة)" },
+      { "type": "cloture", "date": "2027-07-25", "labelFr": "Clôture dossiers (à vérifier)", "labelAr": "نهاية التسجيل (للمراجعة)" }
+    ]
+  },
+  {
+    "id": "fst",
+    "shortName": "FST",
+    "nameFr": "Facultés des Sciences et Techniques",
+    "nameAr": "كليات العلوم والتقنيات",
+    "type": "public",
+    "domain": "informatique",
+    "cities": ["Mohammedia", "Settat", "Fès", "Tanger", "Marrakech", "Béni Mellal", "Errachidia", "Al Hoceima"],
+    "acceptedStreams": ["sma", "smb", "pc", "svt", "ste", "stm", "agro", "bac_inter"],
+    "accessMode": "dossier",
+    "durationYears": 3,
+    "feesFr": "Gratuit (Tronc commun MIP / BCG / GE-GM + Cycle Ingénieur)",
+    "feesAr": "مجاني (جذع مشترك + سلك المهندسين)",
+    "feesNumericMax": 0,
+    "platform": "Tawjihi (tawjihi.ma)",
+    "applyUrl": "https://www.tawjihi.ma",
+    "officialSource": "https://www.tawjihi.ma (à vérifier)",
+    "lastUpdated": "2026-11-14",
+    "isExampleData": true,
+    "descriptionFr": "Accès régulé en troncs communs scientifiques (MIP, MIPC, BCG, GE-GM) ouvrant vers des Licences ST et des cycles d'ingénieurs d'État.",
+    "descriptionAr": "ولوج محدود للجذوع المشتركة العلمية (MIP, BCG, GE-GM) مع إمكانية متابعة سلك المهندسين.",
+    "thresholdFormula": "75_nat_25_reg",
+    "thresholdsByStream": [
+      { "stream": "sma", "threshold2025Example": 11.5, "threshold2024Example": 11.5 },
+      { "stream": "pc", "threshold2025Example": 13.0, "threshold2024Example": 13.2 },
+      { "stream": "svt", "threshold2025Example": 13.5, "threshold2024Example": 13.5 }
+    ],
+    "examStructure": [
+      { "subjectFr": "Sélection sur dossier Tawjihi (coefficients selon tronc commun)", "subjectAr": "انتقاء مباشر عبر منصة توجيهي", "duration": "Dossier", "coefficient": 1 }
+    ],
+    "requiredDocsFr": ["Candidature Tawjihi", "CIN", "Attestation du Baccalauréat", "Relevés de notes"],
+    "requiredDocsAr": ["الترشيح عبر توجيهي", "البطاقة الوطنية", "شهادة البكالوريا"],
+    "careersFr": ["Ingénieur d'État (Cycle Ingénieur FST)", "Data Analyst / Développeur", "Biochimiste / Agronome"],
+    "careersAr": ["مهندس دولة", "محلل بيانات", "باحث في التكنولوجيا الحيوية"],
+    "milestones": [
+      { "type": "ouverture", "date": "2027-06-18", "labelFr": "Ouverture Tawjihi FST (à vérifier)", "labelAr": "فتح توجيهي FST (للمراجعة)" },
+      { "type": "cloture", "date": "2027-07-10", "labelFr": "Clôture Tawjihi FST (à vérifier)", "labelAr": "آخر أجل توجيهي (للمراجعة)" }
+    ]
+  },
+  {
+    "id": "um6p",
+    "shortName": "UM6P",
+    "nameFr": "Université Mohammed VI Polytechnique",
+    "nameAr": "جامعة محمد السادس متعددة التخصصات التقنية",
+    "type": "semi_public",
+    "domain": "ingenierie",
+    "cities": ["Benguerir", "Rabat"],
+    "acceptedStreams": ["sma", "smb", "pc", "svt", "eco", "bac_inter"],
+    "accessMode": "preselection_ecrit_oral",
+    "durationYears": 5,
+    "feesFr": "~65 000 à 95 000 MAD/an · Bourses de mérite et sociales jusqu'à 100% (à vérifier)",
+    "feesAr": "حوالي 65.000 إلى 95.000 درهم/سنة · منح استحقاق وتضامن تصل إلى 100% (للمراجعة)",
+    "feesNumericMax": 95000,
+    "platform": "Portail Admissions UM6P",
+    "applyUrl": "https://www.um6p.ma",
+    "officialSource": "https://www.um6p.ma (à vérifier)",
+    "lastUpdated": "2026-11-18",
+    "isExampleData": true,
+    "descriptionFr": "Université de recherche de rang international (School of Computer Science 1337/CC, EMINES, FGSES, FMS Médecine, Architecture SAP+D) avec bourses généreuses.",
+    "descriptionAr": "جامعة بحثية رائدة بابن جرير والرباط في الهندسة، المعلوميات، الطب والعلوم السياسية مع منح دراسية مهمة.",
+    "thresholdFormula": "general_moyenne",
+    "thresholdsByStream": [
+      { "stream": "sma", "threshold2025Example": 15.0, "threshold2024Example": 15.0 },
+      { "stream": "pc", "threshold2025Example": 15.5, "threshold2024Example": 15.5 },
+      { "stream": "eco", "threshold2025Example": 15.0, "threshold2024Example": 15.0 }
+    ],
+    "examStructure": [
+      { "subjectFr": "Étude de dossier + Test écrit / Coding / Maths selon école", "subjectAr": "دراسة الملف واختبار كتابي", "duration": "2h", "coefficient": 1 },
+      { "subjectFr": "Entretien de motivation & Dossier bourse", "subjectAr": "مقابلة شفوية وملف المنحة", "duration": "30 min", "coefficient": 1 }
+    ],
+    "requiredDocsFr": ["Bulletins 1re et 2e Bac", "Lettre de motivation", "Justificatifs de revenus pour bourse", "CIN"],
+    "requiredDocsAr": ["بيانات نقط الأولى والثانية باك", "رسالة تحفيز", "وثائق طلب المنحة", "البطاقة الوطنية"],
+    "careersFr": ["Ingénieur IA & Data", "Chercheur & Entrepreneur DeepTech", "Diplomate / Analyste politiques publiques", "Médecin"],
+    "careersAr": ["مهندس الذكاء الاصطناعي", "باحث ومقاول", "محلل سياسات عمومية", "طبيب"],
+    "milestones": [
+      { "type": "ouverture", "date": "2027-02-01", "labelFr": "Ouverture admissions anticipées UM6P (à vérifier)", "labelAr": "فتح الترشيحات المبكرة UM6P (للمراجعة)" },
+      { "type": "cloture", "date": "2027-05-30", "labelFr": "Clôture dossier & demande de bourse (à vérifier)", "labelAr": "آخر أجل للملفات والمنح (للمراجعة)" },
+      { "type": "oral", "date": "2027-06-20", "labelFr": "Entretiens d'admission (à vérifier)", "labelAr": "مقابلات القبول (للمراجعة)" }
+    ]
+  },
+  {
+    "id": "aui",
+    "shortName": "Al Akhawayn",
+    "nameFr": "Université Al Akhawayn d'Ifrane (AUI)",
+    "nameAr": "جامعة الأخوين بإفران",
+    "type": "semi_public",
+    "domain": "commerce",
+    "cities": ["Ifrane"],
+    "acceptedStreams": ["sma", "smb", "pc", "svt", "eco", "gc", "lettres", "sh", "bac_inter"],
+    "accessMode": "entretien",
+    "durationYears": 4,
+    "feesFr": "~95 000 à 120 000 MAD/an · Bourses de mérite et d'aide financière (à vérifier)",
+    "feesAr": "حوالي 95.000 إلى 120.000 درهم/سنة · منح تفوق ودعم مالي (للمراجعة)",
+    "feesNumericMax": 120000,
+    "platform": "Admissions AUI",
+    "applyUrl": "https://www.aui.ma",
+    "officialSource": "https://www.aui.ma (à vérifier)",
+    "lastUpdated": "2026-11-10",
+    "isExampleData": true,
+    "descriptionFr": "Université anglophone sur le modèle américain (Liberal Arts) : Business Administration, Computer Science, Engineering, International Studies.",
+    "descriptionAr": "جامعة ناطقة بالإنجليزية وفق النظام الأمريكي بإفران في التجارة والمعلوميات والعلاقات الدولية.",
+    "thresholdFormula": "general_moyenne",
+    "thresholdsByStream": [
+      { "stream": "pc", "threshold2025Example": 13.5, "threshold2024Example": 13.5 },
+      { "stream": "eco", "threshold2025Example": 13.5, "threshold2024Example": 13.5 },
+      { "stream": "bac_inter", "threshold2025Example": 13.0, "threshold2024Example": 13.0 }
+    ],
+    "examStructure": [
+      { "subjectFr": "Test d'anglais (TOEFL/IELTS ou GAT) + Maths", "subjectAr": "اختبار اللغة الإنجليزية والرياضيات", "duration": "2h", "coefficient": 1 },
+      { "subjectFr": "Entretien d'admission en anglais", "subjectAr": "مقابلة القبول بالإنجليزية", "duration": "20 min", "coefficient": 1 }
+    ],
+    "requiredDocsFr": ["Relevés 3 dernières années lycée", "2 lettres de recommandation", "Essai personnel en anglais", "CIN"],
+    "requiredDocsAr": ["بيانات النقط للسنوات الثلاث", "رسالتا توصية", "مقال شخصي بالإنجليزية", "البطاقة الوطنية"],
+    "careersFr": ["Manager international", "Software Engineer", "Analyste financier", "Carrière diplomatique / ONG"],
+    "careersAr": ["مسير دولي", "مهندس برمجيات", "محلل مالي"],
+    "milestones": [
+      { "type": "ouverture", "date": "2027-01-15", "labelFr": "Admissions Fall AUI (à vérifier)", "labelAr": "فتح التسجيل AUI (للمراجعة)" },
+      { "type": "cloture", "date": "2027-06-15", "labelFr": "Clôture Fall + Bourses (à vérifier)", "labelAr": "آخر أجل للمنح والتسجيل (للمراجعة)" }
+    ]
+  },
+  {
+    "id": "arm",
+    "shortName": "ARM",
+    "nameFr": "Académie Royale Militaire de Meknès",
+    "nameAr": "الأكاديمية الملكية العسكرية بمكناس",
+    "type": "military",
+    "domain": "militaire",
+    "cities": ["Meknès"],
+    "acceptedStreams": ["sma", "smb", "pc", "svt", "eco", "gc", "lettres", "sh"],
+    "accessMode": "preselection_ecrit_oral",
+    "durationYears": 4,
+    "feesFr": "Gratuit · Solde mensuelle et internat pris en charge",
+    "feesAr": "مجاني · منحة شهرية وإقامة متكفل بها",
+    "feesNumericMax": 0,
+    "platform": "Recrutement FAR (recrutement.far.ma)",
+    "applyUrl": "https://recrutement.far.ma",
+    "officialSource": "https://recrutement.far.ma (à vérifier)",
+    "lastUpdated": "2026-11-15",
+    "isExampleData": true,
+    "descriptionFr": "Formation des officiers des Forces Armées Royales (branches Sciences & Techniques, Économie et Lettres). Critères d'âge, d'aptitude physique et de dossier stricts.",
+    "descriptionAr": "تكوين ضباط القوات المسلحة الملكية بمكناس في المسالك العلمية والاقتصادية والأدبية.",
+    "thresholdFormula": "general_moyenne",
+    "thresholdsByStream": [
+      { "stream": "pc", "threshold2025Example": 12.5, "threshold2024Example": 12.5 },
+      { "stream": "eco", "threshold2025Example": 12.5, "threshold2024Example": 12.5 },
+      { "stream": "lettres", "threshold2025Example": 12.5, "threshold2024Example": 12.5 }
+    ],
+    "examStructure": [
+      { "subjectFr": "Visite médicale & Tests sportifs", "subjectAr": "الفحص الطبي والاختبارات الرياضية", "duration": "Journée", "coefficient": 2 },
+      { "subjectFr": "Tests psychotechniques & Épreuves écrites", "subjectAr": "اختبارات سيكوتقنية وكتابية", "duration": "3h", "coefficient": 2 },
+      { "subjectFr": "Entretien devant jury militaire", "subjectAr": "مقابلة أمام اللجنة", "duration": "20 min", "coefficient": 1 }
+    ],
+    "requiredDocsFr": ["Inscription sur recrutement.far.ma", "CIN", "Extrait d'acte de naissance", "Relevés de notes 1re et 2e Bac"],
+    "requiredDocsAr": ["التسجيل في recrutement.far.ma", "البطاقة الوطنية", "عقد الازدياد", "كشوف النقط"],
+    "careersFr": ["Officier des Forces Armées Royales", "Commandement militaire & Génie défense"],
+    "careersAr": ["ضابط بالقوات المسلحة الملكية"],
+    "milestones": [
+      { "type": "ouverture", "date": "2027-04-10", "labelFr": "Ouverture candidatures FAR / ARM (à vérifier)", "labelAr": "فتح التسجيل الأكاديمية العسكرية (للمراجعة)" },
+      { "type": "cloture", "date": "2027-05-15", "labelFr": "Clôture candidatures ARM (à vérifier)", "labelAr": "آخر أجل للتسجيل ARM (للمراجعة)" },
+      { "type": "ecrit", "date": "2027-07-05", "labelFr": "Sélection & épreuves à Meknès (à vérifier)", "labelAr": "مراحل الانتقاء بمكناس (للمراجعة)" }
+    ]
+  },
+  {
+    "id": "era",
+    "shortName": "ERA",
+    "nameFr": "École Royale de l'Air de Marrakech",
+    "nameAr": "المدرسة الملكية الجوية بمراكش",
+    "type": "military",
+    "domain": "militaire",
+    "cities": ["Marrakech"],
+    "acceptedStreams": ["sma", "smb", "pc", "bac_inter"],
+    "accessMode": "preselection_ecrit_oral",
+    "durationYears": 5,
+    "feesFr": "Gratuit · Solde et hébergement pris en charge",
+    "feesAr": "مجاني · منحة وإقامة متكفل بها",
+    "feesNumericMax": 0,
+    "platform": "Recrutement FAR (recrutement.far.ma)",
+    "applyUrl": "https://recrutement.far.ma",
+    "officialSource": "https://recrutement.far.ma (à vérifier)",
+    "lastUpdated": "2026-11-15",
+    "isExampleData": true,
+    "descriptionFr": "Formation d'officiers pilotes et ingénieurs aéronautiques des Forces Royales Air (Cycle Ingénieur d'État et Cycle Licence Pilotage).",
+    "descriptionAr": "تكوين ضباط طيارين ومهندسين في الطيران بالقوات الملكية الجوية بمراكش.",
+    "thresholdFormula": "general_moyenne",
+    "thresholdsByStream": [
+      { "stream": "sma", "threshold2025Example": 14.0, "threshold2024Example": 14.0 },
+      { "stream": "smb", "threshold2025Example": 14.0, "threshold2024Example": 14.0 },
+      { "stream": "pc", "threshold2025Example": 15.0, "threshold2024Example": 15.0 }
+    ],
+    "examStructure": [
+      { "subjectFr": "Visite médicale aéronautique (CEMPN) & Sport", "subjectAr": "الفحص الطبي للطيران والرياضة", "duration": "2 jours", "coefficient": 2 },
+      { "subjectFr": "Maths, Physique, Français, Anglais & Psychotechnique", "subjectAr": "الرياضيات، الفيزياء، اللغات والاختبار السيكوتقني", "duration": "4h", "coefficient": 2 }
+    ],
+    "requiredDocsFr": ["Candidature recrutement.far.ma", "CIN", "Relevés 1re et 2e Bac (notes élevées en Maths/Physique)"],
+    "requiredDocsAr": ["الترشيح عبر recrutement.far.ma", "البطاقة الوطنية", "كشوف نقط ممتازة في الرياضيات والفيزياء"],
+    "careersFr": ["Officier Pilote de chasse / transport", "Ingénieur aéronautique militaire"],
+    "careersAr": ["ضابط طيار", "مهندس طيران عسكري"],
+    "milestones": [
+      { "type": "ouverture", "date": "2027-04-10", "labelFr": "Ouverture ERA Marrakech (à vérifier)", "labelAr": "فتح التسجيل ERA (للمراجعة)" },
+      { "type": "cloture", "date": "2027-05-15", "labelFr": "Clôture ERA (à vérifier)", "labelAr": "آخر أجل ERA (للمراجعة)" }
+    ]
+  },
+  {
+    "id": "ern",
+    "shortName": "ERN",
+    "nameFr": "École Royale Navale de Casablanca",
+    "nameAr": "المدرسة الملكية البحرية بالدار البيضاء",
+    "type": "military",
+    "domain": "militaire",
+    "cities": ["Casablanca"],
+    "acceptedStreams": ["sma", "smb", "pc", "bac_inter"],
+    "accessMode": "preselection_ecrit_oral",
+    "durationYears": 5,
+    "feesFr": "Gratuit · Solde et internat pris en charge",
+    "feesAr": "مجاني · منحة وإقامة متكفل بها",
+    "feesNumericMax": 0,
+    "platform": "Recrutement FAR (recrutement.far.ma)",
+    "applyUrl": "https://recrutement.far.ma",
+    "officialSource": "https://recrutement.far.ma (à vérifier)",
+    "lastUpdated": "2026-11-15",
+    "isExampleData": true,
+    "descriptionFr": "Formation des officiers et ingénieurs de la Marine Royale (navigation, systèmes navals, génie énergétique et télécommunications).",
+    "descriptionAr": "تكوين ضباط ومهندسي البحرية الملكية بالدار البيضاء.",
+    "thresholdFormula": "general_moyenne",
+    "thresholdsByStream": [
+      { "stream": "sma", "threshold2025Example": 13.5, "threshold2024Example": 13.5 },
+      { "stream": "pc", "threshold2025Example": 14.5, "threshold2024Example": 14.5 }
+    ],
+    "examStructure": [
+      { "subjectFr": "Visite médicale, natation & épreuves sportives", "subjectAr": "الفحص الطبي والسباحة والرياضة", "duration": "Journée", "coefficient": 2 },
+      { "subjectFr": "Maths, Physique, Langues & Psychotechnique", "subjectAr": "الرياضيات، الفيزياء واللغات", "duration": "3h", "coefficient": 2 }
+    ],
+    "requiredDocsFr": ["Candidature recrutement.far.ma", "CIN", "Relevés de notes"],
+    "requiredDocsAr": ["التسجيل في recrutement.far.ma", "البطاقة الوطنية", "كشوف النقط"],
+    "careersFr": ["Officier de Marine Royale", "Ingénieur systèmes navals & énergie"],
+    "careersAr": ["ضابط بالبحرية الملكية", "مهندس أنظمة بحرية"],
+    "milestones": [
+      { "type": "ouverture", "date": "2027-04-10", "labelFr": "Ouverture ERN Casablanca (à vérifier)", "labelAr": "فتح التسجيل ERN (للمراجعة)" },
+      { "type": "cloture", "date": "2027-05-15", "labelFr": "Clôture ERN (à vérifier)", "labelAr": "آخر أجل ERN (للمراجعة)" }
+    ]
+  },
+  {
+    "id": "iav",
+    "shortName": "IAV / ENAM",
+    "nameFr": "Institut Agronomique et Vétérinaire Hassan II & ENAM Meknès",
+    "nameAr": "معهد الحسن الثاني للزراعة والبيطرة والمدرسة الوطنية للفلاحة",
+    "type": "public",
+    "domain": "agronomie",
+    "cities": ["Rabat", "Meknès", "Agadir"],
+    "acceptedStreams": ["svt", "pc", "sma", "smb", "agro", "bac_inter"],
+    "accessMode": "preselection_ecrit",
+    "durationYears": 5,
+    "feesFr": "Gratuit (APESA / ENAM public)",
+    "feesAr": "مجاني",
+    "feesNumericMax": 0,
+    "platform": "Portails APESA (IAV) & ENAM",
+    "applyUrl": "https://www.iav.ac.ma",
+    "officialSource": "https://www.iav.ac.ma (à vérifier)",
+    "lastUpdated": "2026-11-16",
+    "isExampleData": true,
+    "descriptionFr": "Voies royales vers l'agronomie, la médecine vétérinaire (6 ans), le génie rural, la topographie et les industries agroalimentaires.",
+    "descriptionAr": "تكوين أطباء بيطريين ومهندسين في الفلاحة والطبوغرافيا والصناعات الغذائية.",
+    "thresholdFormula": "75_nat_25_reg",
+    "thresholdsByStream": [
+      { "stream": "svt", "threshold2025Example": 14.0, "threshold2024Example": 14.2 },
+      { "stream": "pc", "threshold2025Example": 14.0, "threshold2024Example": 14.2 },
+      { "stream": "agro", "threshold2025Example": 13.0, "threshold2024Example": 13.0 }
+    ],
+    "examStructure": [
+      { "subjectFr": "Test APESA / ENAM (Maths, Physique-Chimie, SVT)", "subjectAr": "اختبار في الرياضيات والفيزياء وعلوم الحياة والأرض", "duration": "2h", "coefficient": 1 }
+    ],
+    "requiredDocsFr": ["CIN", "Code Massar", "Frais de dossier (à vérifier)", "Attestation Bac"],
+    "requiredDocsAr": ["البطاقة الوطنية", "رمز مسار", "شهادة البكالوريا"],
+    "careersFr": ["Médecin Vétérinaire", "Ingénieur Agronome", "Ingénieur Géomètre-Topographe"],
+    "careersAr": ["طبيب بيطري", "مهندس زراعي", "مهندس طبوغرافي"],
+    "milestones": [
+      { "type": "ouverture", "date": "2027-06-05", "labelFr": "Ouverture APESA / ENAM (à vérifier)", "labelAr": "فتح التسجيل APESA / ENAM (للمراجعة)" },
+      { "type": "cloture", "date": "2027-07-03", "labelFr": "Clôture APESA / ENAM (à vérifier)", "labelAr": "آخر أجل للتسجيل (للمراجعة)" }
+    ]
+  },
+  {
+    "id": "uir",
+    "shortName": "UIR",
+    "nameFr": "Université Internationale de Rabat",
+    "nameAr": "الجامعة الدولية للرباط",
+    "type": "semi_public",
+    "domain": "commerce",
+    "cities": ["Rabat"],
+    "acceptedStreams": ["sma", "smb", "pc", "svt", "eco", "gc", "lettres", "sh", "bac_inter"],
+    "accessMode": "preselection_ecrit_oral",
+    "durationYears": 5,
+    "feesFr": "~72 000 à 110 000 MAD/an · Bourses d'excellence & sociales (à vérifier)",
+    "feesAr": "حوالي 72.000 إلى 110.000 درهم/سنة · منح تفوق واجتماعية (للمراجعة)",
+    "feesNumericMax": 110000,
+    "platform": "Portail UIR",
+    "applyUrl": "https://www.uir.ac.ma",
+    "officialSource": "https://www.uir.ac.ma (à vérifier)",
+    "lastUpdated": "2026-11-12",
+    "isExampleData": true,
+    "descriptionFr": "Université pluridisciplinaire en partenariat public-privé (Rabat Business School, Aérospatiale, Médecine dentaire, Sciences Po, Architecture).",
+    "descriptionAr": "جامعة متعددة التخصصات بشراكة عمومية خاصة بالرباط في التجارة والطيران والطب والعلوم السياسية.",
+    "thresholdFormula": "general_moyenne",
+    "thresholdsByStream": [
+      { "stream": "pc", "threshold2025Example": 12.0, "threshold2024Example": 12.0 },
+      { "stream": "eco", "threshold2025Example": 12.0, "threshold2024Example": 12.0 }
+    ],
+    "examStructure": [
+      { "subjectFr": "Test d'admission + Entretien de motivation", "subjectAr": "اختبار الولوج ومقابلة شفوية", "duration": "1h 30", "coefficient": 1 }
+    ],
+    "requiredDocsFr": ["Relevés Bac", "CIN", "Dossier de bourse si éligible"],
+    "requiredDocsAr": ["كشوف النقط", "البطاقة الوطنية", "ملف المنحة"],
+    "careersFr": ["International Business", "Ingénieur Aérospatial / Énergie", "Médecin dentiste / Politologue"],
+    "careersAr": ["التجارة الدولية", "هندسة الطيران", "العلوم السياسية"],
+    "milestones": [
+      { "type": "ouverture", "date": "2027-02-15", "labelFr": "Sessions concours UIR (à vérifier)", "labelAr": "دورات القبول UIR (للمراجعة)" },
+      { "type": "cloture", "date": "2027-07-15", "labelFr": "Dernière session UIR (à vérifier)", "labelAr": "آخر دورة UIR (للمراجعة)" }
+    ]
+  }
+]
